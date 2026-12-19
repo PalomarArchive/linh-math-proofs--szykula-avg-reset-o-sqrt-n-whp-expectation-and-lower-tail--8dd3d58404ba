@@ -1,0 +1,133 @@
+name = "proof_ws"
+version = "0.1.0"
+defaultTargets = ["Defs", "BlueGraph", "CayleyForest", "DFABasics", "FinProb", "LowerTailForest", "LowerTailStages", "MixingAndResolvent", "Parameters", "Phase1Contraction", "Phase2Algorithm", "Phase2Analysis", "Phase2Core", "Phase2Prop64Defs", "Phase2RN", "Phase2Step1", "Phase2Step1BadSets", "Phase2Step1Base", "Phase2Step1Martingale", "Phase2Step2", "Phase2Step2Base", "Phase2Step2DomHit", "Phase2Step2DomNonHit", "Phase2Step3", "Phase2Step3Base", "Phase3PairSync", "PreimageAndCycles", "WalkConcentration", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Defs"
+roots = ["Defs"]
+
+[[lean_lib]]
+name = "BlueGraph"
+roots = ["BlueGraph"]
+
+[[lean_lib]]
+name = "CayleyForest"
+roots = ["CayleyForest"]
+
+[[lean_lib]]
+name = "DFABasics"
+roots = ["DFABasics"]
+
+[[lean_lib]]
+name = "FinProb"
+roots = ["FinProb"]
+
+[[lean_lib]]
+name = "LowerTailForest"
+roots = ["LowerTailForest"]
+
+[[lean_lib]]
+name = "LowerTailStages"
+roots = ["LowerTailStages"]
+
+[[lean_lib]]
+name = "MixingAndResolvent"
+roots = ["MixingAndResolvent"]
+
+[[lean_lib]]
+name = "Parameters"
+roots = ["Parameters"]
+
+[[lean_lib]]
+name = "Phase1Contraction"
+roots = ["Phase1Contraction"]
+
+[[lean_lib]]
+name = "Phase2Algorithm"
+roots = ["Phase2Algorithm"]
+
+[[lean_lib]]
+name = "Phase2Analysis"
+roots = ["Phase2Analysis"]
+
+[[lean_lib]]
+name = "Phase2Core"
+roots = ["Phase2Core"]
+
+[[lean_lib]]
+name = "Phase2Prop64Defs"
+roots = ["Phase2Prop64Defs"]
+
+[[lean_lib]]
+name = "Phase2RN"
+roots = ["Phase2RN"]
+
+[[lean_lib]]
+name = "Phase2Step1"
+roots = ["Phase2Step1"]
+
+[[lean_lib]]
+name = "Phase2Step1BadSets"
+roots = ["Phase2Step1BadSets"]
+
+[[lean_lib]]
+name = "Phase2Step1Base"
+roots = ["Phase2Step1Base"]
+
+[[lean_lib]]
+name = "Phase2Step1Martingale"
+roots = ["Phase2Step1Martingale"]
+
+[[lean_lib]]
+name = "Phase2Step2"
+roots = ["Phase2Step2"]
+
+[[lean_lib]]
+name = "Phase2Step2Base"
+roots = ["Phase2Step2Base"]
+
+[[lean_lib]]
+name = "Phase2Step2DomHit"
+roots = ["Phase2Step2DomHit"]
+
+[[lean_lib]]
+name = "Phase2Step2DomNonHit"
+roots = ["Phase2Step2DomNonHit"]
+
+[[lean_lib]]
+name = "Phase2Step3"
+roots = ["Phase2Step3"]
+
+[[lean_lib]]
+name = "Phase2Step3Base"
+roots = ["Phase2Step3Base"]
+
+[[lean_lib]]
+name = "Phase3PairSync"
+roots = ["Phase3PairSync"]
+
+[[lean_lib]]
+name = "PreimageAndCycles"
+roots = ["PreimageAndCycles"]
+
+[[lean_lib]]
+name = "WalkConcentration"
+roots = ["WalkConcentration"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
