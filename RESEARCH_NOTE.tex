@@ -57,7 +57,7 @@
 \newcommand{\calW}{\mathcal{W}}
 \newcommand{\ind}{\mathbf{1}}
 
-\title[Optimal Reset Thresholds for Random Binary Automata]{Optimal \texorpdfstring{$O(\sqrt{\lowercase{n}})$}{O(sqrt(n))} Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata}
+\title[Reset Threshold Upper Bounds for Random Binary Automata]{\texorpdfstring{$O(\sqrt{\lowercase{n}})$}{O(sqrt(n))} Reset Threshold Upper Bounds and Lower-Tail Anti-Concentration for Random Binary Automata}
 
 \author{Linh V. H. Le}
 \address{Unaffiliated, USA}
@@ -69,7 +69,7 @@
 \begin{document}
 
 \begin{abstract}
-We resolve the complete upper-bound halves of Marek Szyku{\l}a's weak and strong conjectures on the reset threshold $\rt(\calA)$ of a uniformly random binary $n$-state automaton $\calA$, removing the logarithmic factor from the $O(\sqrt{n}\log n)$ bound of Chapuy and Perarnau and lowering the conditional expectation from $O(n^{1+\varepsilon})$ to $O(\sqrt{n})$. On the synchronizing event $\calS$, we prove $\PP(\calA \in \calS,\; \rt(\calA) > C_2^{\mathrm{asym}}\sqrt{n}) = O(n^{-4})$ for an explicit constant $C_2^{\mathrm{asym}} = 2.5\times 10^5$, paired with the leading non-synchronizing asymptotic $\PP(\calA \notin \calS) = q_*/n + O(n^{-2})$ and the conditional expectation bound $\EE[\rt(\calA) \mid \calA \in \calS] \le (C_2^{\mathrm{asym}} + o(1))\sqrt{n}$. On the lower tail, we establish non-asymptotic anti-concentration $\liminf_{n\to\infty} \PP(\rt(\calA) \le c_1\sqrt{n} \mid \calA \in \calS) > 0$ for every $c_1 > 0$, with asymptotically exact small-scale exponent $2\pi^2/c_1^2$. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular $O(\log n)$ pair-synchronization, and a three-stage sine-squared branching tilt.
+We resolve the complete upper-bound halves of Marek Szyku{\l}a's weak and strong conjectures on the reset threshold $\rt(\calA)$ of a uniformly random binary $n$-state automaton $\calA$, removing the logarithmic factor from the $O(\sqrt{n}\log n)$ bound of Chapuy and Perarnau and lowering the conditional expectation from $O(n^{1+\varepsilon})$ to $O(\sqrt{n})$. On the synchronizing event $\calS$, we prove $\PP(\calA \in \calS,\; \rt(\calA) > C_2^{\mathrm{asym}}\sqrt{n}) = O(n^{-4})$ for an explicit constant $C_2^{\mathrm{asym}} = 2.5\times 10^5$, paired with the leading non-synchronizing asymptotic $\PP(\calA \notin \calS) = q_*/n + O(n^{-2})$ and the conditional expectation bound $\EE[\rt(\calA) \mid \calA \in \calS] \le (C_2^{\mathrm{asym}} + o(1))\sqrt{n}$. On the lower tail, we establish non-asymptotic anti-concentration $\liminf_{n\to\infty} \PP(\rt(\calA) \le c_1\sqrt{n} \mid \calA \in \calS) > 0$ for every $c_1 > 0$, establishing a one-sided small-scale exponential lower bound with constant $2\pi^2$ (whether the probability decays more slowly remains open). The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular $O(\log n)$ pair-synchronization, and a three-stage sine-squared branching tilt.
 \end{abstract}
 
 \maketitle
@@ -85,7 +85,7 @@ In a major advance, Chapuy and Perarnau~\cite[Theorem~1.1]{ChapuyPerarnau2025} e
 
 In \emph{Synchronizing Automata: Open Problems}, Szyku{\l}a~\cite[Section~2.7]{Szykula2026} formulated two flagship probabilistic conjectures---Conjecture~16 (\emph{Average reset threshold (weak)}) and Conjecture~17 (\emph{Average reset threshold (strong)})---asserting that a uniformly random binary $n$-state automaton has $\rt(\calA) = \Theta(\sqrt{n})$ with high probability and $\EE[\rt(\calA) \mid \calA \in \calS] = \Theta(\sqrt{n})$, respectively (supported by extensive computational experiments~\cite{SzykulaZyzik2022}). Because the failure probability in~\cite{ChapuyPerarnau2025} is $\widetilde{O}(n^{-1/2})$ (and Markov-only contraction in~\cite{Martinsson2023} yields only fixed-$\varepsilon$ probability), the best prior upper bound on the conditional expectation was $O(n^{1+\varepsilon})$, noted by Szyku{\l}a~\cite[Section~2.7]{Szykula2026} by combining Chapuy and Perarnau~\cite{ChapuyPerarnau2025} with the linear-algebraic method of Berlinkov and Szyku{\l}a~\cite{BerlinkovSzykula2016}.
 
-In this note we prove the complete upper-bound halves of both Conjecture~16 and Conjecture~17 in Szyku{\l}a~\cite{Szykula2026}---removing the logarithmic factors from Chapuy--Perarnau~\cite{ChapuyPerarnau2025} and Martinsson~\cite{Martinsson2023}---and we establish sharp lower-tail anti-concentration at scale $\sqrt{n}$ matching the single-letter Brownian-excursion small-height constant $2\pi^2$~\cite{Chung1976,AldousPitman1994}.
+In this note we prove the complete upper-bound halves of both Conjecture~16 and Conjecture~17 in Szyku{\l}a~\cite{Szykula2026}---removing the logarithmic factors from Chapuy--Perarnau~\cite{ChapuyPerarnau2025} and Martinsson~\cite{Martinsson2023}---and we establish lower-tail anti-concentration at scale $\sqrt{n}$ with a proved one-sided small-scale exponential lower bound whose constant $2\pi^2$ matches the single-letter Brownian-excursion small-height constant~\cite{Chung1976,AldousPitman1994}; whether the probability decays more slowly remains open.
 
 To fix notation, let $n \ge 2$ be an integer and let $\calA = ([n], \{a, b\}, \delta_a, \delta_b)$ be a uniformly random binary $n$-state automaton: the $2n$ transitions $\delta_c(q)$ ($q \in [n]$, $c \in \{a, b\}$) are independent and uniform on $[n]$. For a word $w = w_1\cdots w_\ell \in \{a, b\}^*$ and a subset $S \subseteq [n]$, we compose from left to right, writing $\delta_w(S) := \delta_{w_\ell}(\cdots \delta_{w_1}(S)\cdots)$, with $\delta_\varepsilon(S) := S$ for the empty word $\varepsilon$. Denote by $\calS$ the event that $\calA$ is synchronizing (there exists $w \in \{a, b\}^*$ with $|\delta_w([n])| = 1$), and for $\calA \in \calS$ let
 \[
@@ -106,16 +106,16 @@ Moreover, $\PP(\calA \notin \mathcal{S}) = \frac{q_*}{n} + O(n^{-2})$, and conse
 
 Combining the $O(n^{-4})$ conditional tail~\eqref{eq:thmA-upper} with the deterministic upper bound $\rt(\calA) < n^3$ on $\calS$ immediately settles the upper-bound half of Szyku{\l}a's strong conjecture.
 
-\begin{theorem}[Optimal conditional expectation upper bound]\label{thm:B}
+\begin{theorem}[Conditional expectation upper bound]\label{thm:B}
 Resolving the upper-bound half of Conjecture~17 of Szyku{\l}a~\cite[Section~2.7]{Szykula2026}, with the same constants $C_2^{\mathrm{asym}} = 2.5\times 10^5$ and $C_2 = 2^{1250}$ as in Theorem~\ref{thm:A},
 \begin{equation}\label{eq:thmB-exp}
   \EE\bigl[\rt(\calA) \;\big|\; \calA \in \calS\bigr] \;\le\; C_2^{\mathrm{asym}}\sqrt{n} + O\!\left(\frac{1}{n}\right) \;\le\; \bigl(C_2 + o(1)\bigr)\sqrt{n} \;=\; O(\sqrt{n}).
 \end{equation}
 \end{theorem}
 
-On the lower tail, any literal fixed-constant lower bound $\PP(\rt(\calA) \ge c_1\sqrt{n}) \to 1$ fails: the probability of synchronizing within $c_1\sqrt{n}$ steps stays uniformly positive for every $c_1 > 0$, with small-scale decay rate matching the optimal single-letter Brownian excursion action $2\pi^2/c_1^2$.
+On the lower tail, any literal fixed-constant lower bound $\PP(\rt(\calA) \ge c_1\sqrt{n}) \to 1$ fails: the probability of synchronizing within $c_1\sqrt{n}$ steps stays uniformly positive for every $c_1 > 0$, with a proved one-sided small-scale exponential lower bound whose constant $2\pi^2$ matches the single-letter Brownian excursion action~\cite{Chung1976}; whether the probability decays more slowly remains open.
 
-\begin{theorem}[Lower-tail anti-concentration and exact small-scale exponent]\label{thm:C}
+\begin{theorem}[Lower-tail anti-concentration and one-sided small-scale bound]\label{thm:C}
 For every constant $c_1 > 0$, there exists an explicit strictly positive constant $c(c_1) > 0$ \textup{(}given in Section~\ref{sec:main-proofs}\textup{)} such that
 \begin{enumerate}
   \item \label{thm:C:global} \emph{Non-asymptotic uniform lower bound.} For all sufficiently large $n$ \textup{(}explicitly $n \ge N_1(c_1)$\textup{)},
@@ -123,11 +123,11 @@ For every constant $c_1 > 0$, there exists an explicit strictly positive constan
     \PP\bigl(\rt(\calA) \le c_1\sqrt{n} \;\big|\; \calA \in \calS\bigr) \;\ge\; \PP\bigl(\calA \in \calS \;\text{ and }\; \rt(\calA) \le c_1\sqrt{n}\bigr) \;\ge\; c(c_1) \;>\; 0.
   \]
   In particular, $\liminf_{n\to\infty}\PP(\rt(\calA) \le c_1\sqrt{n} \mid \calA \in \calS) \ge c(c_1) > 0$.
-  \item \label{thm:C:exact} \emph{Asymptotically exact $2\pi^2/c_1^2$ small-scale bound.} For every $\varepsilon \in (0, 1]$ and every $c_1 \in (0, (\varepsilon/200)^7]$, for all sufficiently large $n$ \textup{(}explicitly $n \ge N_1(c_1, \varepsilon)$\textup{)},
+  \item \label{thm:C:exact} \emph{One-sided $2\pi^2/c_1^2$ small-scale exponential lower bound.} For every $\varepsilon \in (0, 1]$ and every $c_1 \in (0, (\varepsilon/200)^7]$, for all sufficiently large $n$ \textup{(}explicitly $n \ge N_1(c_1, \varepsilon)$\textup{)},
   \[
     \PP\bigl(\calA \in \calS \;\text{ and }\; \rt(\calA) \le c_1\sqrt{n}\bigr) \;\ge\; \exp\!\left(-\frac{2\pi^2 + \varepsilon}{c_1^2}\right),
   \]
-  and hence $\liminf_{c_1\to 0^+} c_1^2\ln\bigl(\liminf_{n\to\infty}\PP(\rt(\calA) \le c_1\sqrt{n} \mid \calA \in \calS)\bigr) \ge -2\pi^2$.
+  and hence $\liminf_{c_1\to 0^+} c_1^2\ln\bigl(\liminf_{n\to\infty}\PP(\rt(\calA) \le c_1\sqrt{n} \mid \calA \in \calS)\bigr) \ge -2\pi^2$ (whether the probability decays more slowly remains open).
   \item \label{thm:C:alln} \emph{All-$n$ positivity dichotomy.} We have $\PP(\calA \in \calS \text{ and } \rt(\calA) \le c_1\sqrt{n}) = 0$ if $2 \le n < 1/c_1^2$, and strictly positive for every $n \ge \max(2, \lceil 1/c_1^2\rceil)$; in particular, positivity holds for all $n \ge 2$ if and only if $c_1 \ge 1/\sqrt{2}$.
 \end{enumerate}
 \end{theorem}
@@ -1141,7 +1141,7 @@ while the tail $m > n^{1/3}$ contributes $O(0.85^{n^{1/3}})$. Summing $\sum_{m=1
 
 We now turn to the lower-tail construction for Theorem~\ref{thm:C}. By Aldous and Pitman~\cite{AldousPitman1994}, the mapping-walk of a uniform random mapping $\delta_a$ rescales to a reflecting Brownian bridge, whose small-cycle regime $|C(\delta_a)| = o(\sqrt{n})$ reduces to a single Brownian excursion with breadth-first layer sizes governed by the excursion local time (critical branching profile). Writing the rescaled unit-mass layer-size profile as $g = f^2$ ($\int_0^x g = \int_0^x f^2 = 1$) with Dirichlet boundary conditions $f(0) = f(x) = 0$ turns the branching large-deviation action on $[0, x]$ into $\frac{1}{2}\int_0^x (g')^2/g = 2\int_0^x (f')^2 \ge 2\pi^2/x^2$ by Wirtinger's inequality, uniquely minimized by $f(u) \propto \sin(\pi u/x)$ (matching the Brownian-excursion small-height constant $2\pi^2$ of Chung~\cite{Chung1976}), which directly motivates the sine-squared profile $\mu_j = C\sin^2\theta_j$ in Lemma~\ref{lem:stage2-ou}.
 
-By contrast, each step of the alternating map $\delta_{ab}$ consumes two letters, halving the step horizon to $T = x/2$ (quadrupling the action) while doubling the compound-Poisson offspring variance to $\sigma^2 = 2$ (halving it), for a net action of $2\pi^2/(2(x/2)^2) = 4\pi^2/x^2$. A pure-$a$ prefix therefore achieves the optimal single-letter exponent $2\pi^2/x^2$.
+By contrast, each step of the alternating map $\delta_{ab}$ consumes two letters, halving the step horizon to $T = x/2$ (quadrupling the action) while doubling the compound-Poisson offspring variance to $\sigma^2 = 2$ (halving it), for a net action of $2\pi^2/(2(x/2)^2) = 4\pi^2/x^2$. A pure-$a$ prefix therefore achieves the single-letter exponential lower-bound constant $2\pi^2/x^2$ (whether the probability decays more slowly remains open).
 
 Converting this scaling picture into a sharp, non-asymptotic lower bound must avoid a severe trap: naive unconditioned Galton--Watson forest-height products fail dramatically as a lower bound. For example, at $(r, m, h) = (2, 10, 1)$ with $\nu = 1 - r/m = 0.8$, the exact labeled forest probability is $\PP_{2,10}(\Height \le 1) = 2^8/(2\cdot 10^7) = 1.28\times 10^{-5} \ll \PP_{\GW(\Pois(0.8))}(\Height \le 1)^2 \approx 0.414338$, a $32{,}370\times$ violation. We overcome this barrier by combining a Pad\'e-tightened supercritical Stage~1 (Lemma~\ref{lem:stage1-gw}), a sine-squared Stage~2 tilt (Lemma~\ref{lem:stage2-ou}), and a parity-free $B$-block Cayley forest Stage~3 (Proposition~\ref{prop:lower-tail}).
 
@@ -1207,7 +1207,7 @@ The trigonometric sum for $M_2 n$ is exact; the upper bound on $D_{\mathrm{KL}}^
 Under $\widetilde{\PP}$, $M_j$ is a martingale with $\EE_{\widetilde{\PP}}[M_j] = 1$, $\Var_{\widetilde{\PP}}(M_j) = \sum_{i=1}^j \mu_i^{-1}$, and step-by-step Poisson relative entropy $\EE_{\widetilde{\PP}}[Z_j]\varphi(\mu_{j+1}/\mu_j) = \mu_j\varphi(\mu_{j+1}/\mu_j)$. Applying Minkowski's inequality to $\sum_{j=0}^{T-1}\mu_j(M_j - 1)$ and splitting the integral of $\sin^{3/2}\theta\sqrt{-\cos\theta}$ on $[\pi/2, \pi]$ via $\int_0^1 (1-u^2)^{1/4}u^{1/2}\,du \le \int_0^1 (1 - u^2/4)u^{1/2}\,du = 25/42 < 0.60$ yields the standard deviation bound.
 \end{proof}
 
-\begin{proposition}[Exact $2\pi^2/x^2$ cycle--height lower tail for $\delta_a$]\label{prop:lower-tail}
+\begin{proposition}[One-sided $2\pi^2/x^2$ cycle--height lower tail for $\delta_a$]\label{prop:lower-tail}
 For reals $\varepsilon \in (0, 1]$ and $0 < y \le x \le (\varepsilon/200)^7$, set $m := \lfloor x\sqrt{n}\rfloor$, write $\Height(\delta_a) := \max_{v \in [n]} d_{\delta_a}(v \to C(\delta_a))$ for the maximum tree height above $C(\delta_a)$, and define the $\sigma(\delta_a)$-measurable event
 \[
   E_{\mathrm{dec}}(x, y) \;:=\; \bigl\{|C(\delta_a)| \le y\sqrt{n},\; \Height(\delta_a) \le m\bigr\}.
