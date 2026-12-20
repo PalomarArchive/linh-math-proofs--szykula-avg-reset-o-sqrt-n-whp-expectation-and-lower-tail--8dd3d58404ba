@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "Optimal O(sqrt(n)) Reset Thresholds, Moment Dichotomies, and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
-  description: "We resolve the complete upper-bound halves of Marek Szykula's weak and strong conjectures on the reset threshold rt(A) of a uniformly random binary n-state automaton A, removing the logarithmic factor from the O(sqrt(n) log n) bound of Chapuy and Perarnau and lowering the conditional expectation from O(n^(1+epsilon)) to O(sqrt(n)). On the synchronizing event S, for C_2^asym = 2.5 x 10^5, we prove P(A in S, rt(A) > C_2^asym sqrt(n)) <= exp(-0.80 n^0.02 ln n), paired with P(A not in S) = q_*/n + q_2/n^2 + O(n^-3) for explicit constants q_*, q_2, a stretched-exponential Cerny-core lower tail barrier, and two-sided L^p and stretched-exponential moment dichotomies. On the lower tail, we establish non-asymptotic anti-concentration liminf_n->infty P(rt(A) <= c_1 sqrt(n) | A in S) > 0 for every c_1 > 0, with asymptotically exact small-scale exponent 2 pi^2 / c_1^2. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular O(log n) pair-synchronization, and a three-stage sine-squared branching tilt."
+  name: "Optimal O(sqrt(n)) Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
+  description: "We resolve the complete upper-bound halves of Marek Szykula's weak and strong conjectures on the reset threshold rt(A) of a uniformly random binary n-state automaton A, removing the logarithmic factor from the O(sqrt(n) log n) bound of Chapuy and Perarnau and lowering the conditional expectation from O(n^(1+epsilon)) to O(sqrt(n)). On the synchronizing event S, we prove P(A in S, rt(A) > C_2^asym sqrt(n)) <= 10^6 / n^4 for all n >= 2^500 at C_2^asym = 2.5 x 10^5, paired with P(A not in S) = q_*/n + O(n^-2) and the conditional expectation bound E[rt(A) | A in S] <= (C_2^asym + o(1)) sqrt(n). On the lower tail, we establish non-asymptotic anti-concentration liminf_n->infty P(rt(A) <= c_1 sqrt(n) | A in S) > 0 for every c_1 > 0, with asymptotically exact small-scale exponent 2 pi^2 / c_1^2. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular O(log n) pair-synchronization, and a three-stage sine-squared branching tilt."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["68Q45", "05C80", "60C05", "68R15"]
 
 sources:
-  - title: "Optimal O(sqrt(n)) Reset Thresholds, Moment Dichotomies, and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
+  - title: "Optimal O(sqrt(n)) Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail"
@@ -28,7 +28,7 @@ sources:
 related_formalizations: []
 
 status:
-  scope: "The Lean formalization verifies main_target and all core engines across 29 sorry-free modules using only standard axioms: Theorem 1.1 base finite-n tail (theorem_A_finite_n: <= 10^6/n^4 for n >= 2^500) and all-n w.h.p. O(sqrt(n)) bound (theorem_A), Theorem 1.2 conditional expectation bound E[rt(A) | A in S] <= (C_2 + o(1)) sqrt(n) with C_2 = 2^1250 (theorem_B), and Theorem 1.3 exact 2 pi^2 / c_1^2 small-scale bound for sufficiently large n with existential N (theorem_C_small) and all-c_1 > 0 lower-tail anti-concentration (theorem_C), together with Lemmas 2.1-2.2, Lemma 3.1, Theorem 3.2(a) in full generality, the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (phase1_base_concentration), Sections 4-6, Lemma 7.1, Theorem 7.2, Proposition 7.3, Lemma 7.5, Lemma 7.6(a), and the exact (2 pi^2 + 0.85 epsilon)/x^2 clause of Proposition 7.7(b) (prop7_3_exact_cycle_height_lower_tail)."
+  scope: "The Lean formalization verifies main_target and all core engines across 29 sorry-free modules using only standard axioms: Theorem 1.1 base finite-n tail (theorem_A_finite_n: <= 10^6/n^4 for n >= 2^500) and all-n w.h.p. O(sqrt(n)) bound (theorem_A), Theorem 1.2 conditional expectation bound E[rt(A) | A in S] <= (C_2 + o(1)) sqrt(n) with C_2 = 2^1250 (theorem_B), and Theorem 1.3 exact 2 pi^2 / c_1^2 small-scale bound for sufficiently large n with existential N (theorem_C_small) and all-c_1 > 0 lower-tail anti-concentration (theorem_C), together with Lemmas 2.1-2.2, Lemma 3.1, Theorem 3.2(a) in full generality, the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (phase1_base_concentration), Sections 4-6, Lemma 7.1, Theorem 7.2, Proposition 7.3, Lemmas 7.5-7.6, and Proposition 7.7 (prop7_3_exact_cycle_height_lower_tail)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -54,7 +54,7 @@ automation:
   notes: "AI-assisted mathematical proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
 
 fidelity:
-  divergences: "In Lean, theorem_A proves the uniform all-n bound with error O((log n)^2 n^(-0.06)) (using the base 10^6/n^4 conditional tail plus P(C_{<=3}) <= 2/n), theorem_B proves the conditional expectation (p = 1) upper bound (C_2 + o(1)) sqrt(n) with C_2 = 2^1250 (matching Challenge.lean) rather than Theorem 1.2's sharper C_2^asym = 2.5 x 10^5, phase1_base_concentration formalizes only the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (rather than the general-C_1 stretched-exponential bounds of Theorem 3.2(b)), prop7_3_exact_cycle_height_lower_tail formalizes the exact (2 pi^2 + 0.85 epsilon)/x^2 clause of Proposition 7.7(b) with explicit N_dec^(b) (while the x <= 10^-7 exp(-23.78/x^2) specialization at the end of Proposition 7.7(b) is prose-only), theorem_C_small proves the exact 2 pi^2 / c_1^2 small-scale bound for all sufficiently large n (existential N rather than the explicit closed-form N_1(c_1, epsilon) of Theorem 1.3(b)), and theorem_C derives the all-c_1 > 0 bound from theorem_C_small by monotonicity of condProbResetLe. Beyond these mechanized targets, the Research Note additionally proves in prose the general-C_1 stretched-exponential bounds of Theorem 3.2(b), the stretched-exponential conditional tail exp(-0.80 n^0.02 ln n), the stretched-exponential Cerny-core lower barrier, the exact non-synchronizing expansion q_*/n + q_2/n^2 + O(n^-3) (Corollary 7.4), the two-sided L^p-norm and stretched-exponential moment dichotomies in Theorem 1.2, and Lemma 7.6(b) (stopped-OU Stage-2 feedback) + Proposition 7.7(a) yielding the explicit piecewise global non-asymptotic constant c(c_1) = exp(-24/c_1^2) for c_1 in (0, 10^-7] and exp(-270/min(c_1, 1)^2) for c_1 > 10^-7 and the exact all-n positivity dichotomy in Theorem 1.3(a),(c)."
+  divergences: "In Lean, theorem_A proves the uniform all-n bound with error O((log n)^2 n^(-0.06)) (using the base 10^6/n^4 conditional tail plus P(C_{<=3}) <= 2/n), theorem_B proves the conditional expectation upper bound (C_2 + o(1)) sqrt(n) with C_2 = 2^1250 (matching Challenge.lean) rather than Theorem 1.2's sharper C_2^asym = 2.5 x 10^5, phase1_base_concentration formalizes only the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (rather than the general-C_1 stretched-exponential bounds of Theorem 3.2(b)), theorem_C_small proves the exact 2 pi^2 / c_1^2 small-scale bound for all sufficiently large n (existential N rather than the explicit closed-form N_1(c_1, epsilon) of Theorem 1.3(b)), and theorem_C derives the all-c_1 > 0 bound from theorem_C_small by monotonicity of condProbResetLe. Beyond these mechanized targets, the Research Note additionally proves in prose the leading non-synchronizing asymptotic q_*/n + O(n^-2) (Corollary 7.4), the sharper C_2^asym = 2.5 x 10^5 expectation constant in Theorem 1.2, the explicit N_1(c_1, epsilon) threshold in Theorem 1.3(b), and the exact all-n positivity dichotomy in Theorem 1.3(c)."
 
 review:
   status: "self-assessed"
@@ -65,7 +65,7 @@ review:
 alignment:
   namespace: "SzykulaAvgReset"
   statements:
-    - source: "Optimal O(sqrt(n)) Reset Thresholds, Moment Dichotomies, and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
+    - source: "Optimal O(sqrt(n)) Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
       lean: "SzykulaAvgReset.main_target"
       module: "Challenge"
       status: "proved"

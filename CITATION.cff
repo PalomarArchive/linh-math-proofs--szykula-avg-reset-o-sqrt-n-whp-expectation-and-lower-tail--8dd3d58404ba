@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
-title: "Optimal O(sqrt(n)) Reset Thresholds, Moment Dichotomies, and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
+title: "Optimal O(sqrt(n)) Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata"
 version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "We resolve the complete upper-bound halves of Marek Szykula's weak and strong conjectures on the reset threshold rt(A) of a uniformly random binary n-state automaton A, removing the logarithmic factor from the O(sqrt(n) log n) bound of Chapuy and Perarnau and lowering the conditional expectation from O(n^(1+epsilon)) to O(sqrt(n)). On the synchronizing event S, for C_2^asym = 2.5 x 10^5, we prove P(A in S, rt(A) > C_2^asym sqrt(n)) <= exp(-0.80 n^0.02 ln n), paired with P(A not in S) = q_*/n + q_2/n^2 + O(n^-3) for explicit constants q_*, q_2, a stretched-exponential Cerny-core lower tail barrier, and two-sided L^p and stretched-exponential moment dichotomies. On the lower tail, we establish non-asymptotic anti-concentration liminf_n->infty P(rt(A) <= c_1 sqrt(n) | A in S) > 0 for every c_1 > 0, with asymptotically exact small-scale exponent 2 pi^2 / c_1^2. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular O(log n) pair-synchronization, and a three-stage sine-squared branching tilt."
+abstract: "We resolve the complete upper-bound halves of Marek Szykula's weak and strong conjectures on the reset threshold rt(A) of a uniformly random binary n-state automaton A, removing the logarithmic factor from the O(sqrt(n) log n) bound of Chapuy and Perarnau and lowering the conditional expectation from O(n^(1+epsilon)) to O(sqrt(n)). On the synchronizing event S, we prove P(A in S, rt(A) > C_2^asym sqrt(n)) <= 10^6 / n^4 for all n >= 2^500 at C_2^asym = 2.5 x 10^5, paired with P(A not in S) = q_*/n + O(n^-2) and the conditional expectation bound E[rt(A) | A in S] <= (C_2^asym + o(1)) sqrt(n). On the lower tail, we establish non-asymptotic anti-concentration liminf_n->infty P(rt(A) <= c_1 sqrt(n) | A in S) > 0 for every c_1 > 0, with asymptotically exact small-scale exponent 2 pi^2 / c_1^2. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular O(log n) pair-synchronization, and a three-stage sine-squared branching tilt."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail"
-date-released: "2026-12-19"
+date-released: "2026-12-20"
 doi: "10.5281/zenodo.25415274"
 identifiers:
   - type: doi

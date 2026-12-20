@@ -1,4 +1,6 @@
-# Optimal O(sqrt(n)) Reset Thresholds, Moment Dichotomies, and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata
+# Optimal O(sqrt(n)) Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata
+
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25415274](https://doi.org/10.5281/zenodo.25415274)  
@@ -10,7 +12,7 @@
 
 **Download:** [Overview PDF](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25415274)
 
-We resolve the complete upper-bound halves of Marek Szykula's weak and strong conjectures on the reset threshold rt(A) of a uniformly random binary n-state automaton A, removing the logarithmic factor from the O(sqrt(n) log n) bound of Chapuy and Perarnau and lowering the conditional expectation from O(n^(1+epsilon)) to O(sqrt(n)). On the synchronizing event S, for C_2^asym = 2.5 x 10^5, we prove P(A in S, rt(A) > C_2^asym sqrt(n)) <= exp(-0.80 n^0.02 ln n), paired with P(A not in S) = q_*/n + q_2/n^2 + O(n^-3) for explicit constants q_*, q_2, a stretched-exponential Cerny-core lower tail barrier, and two-sided L^p and stretched-exponential moment dichotomies. On the lower tail, we establish non-asymptotic anti-concentration liminf_{n->infty} P(rt(A) <= c_1 sqrt(n) | A in S) > 0 for every c_1 > 0, with asymptotically exact small-scale exponent 2 pi^2 / c_1^2. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular O(log n) pair-synchronization, and a three-stage sine-squared branching tilt.
+We resolve the complete upper-bound halves of Marek Szykula's weak and strong conjectures on the reset threshold rt(A) of a uniformly random binary n-state automaton A, removing the logarithmic factor from the O(sqrt(n) log n) bound of Chapuy and Perarnau and lowering the conditional expectation from O(n^(1+epsilon)) to O(sqrt(n)). On the synchronizing event S, we prove P(A in S, rt(A) > C_2^asym sqrt(n)) <= 10^6 / n^4 for all n >= 2^500 at C_2^asym = 2.5 x 10^5, paired with P(A not in S) = q_*/n + O(n^-2) and the conditional expectation bound E[rt(A) | A in S] <= (C_2^asym + o(1)) sqrt(n). On the lower tail, we establish non-asymptotic anti-concentration liminf_{n->infty} P(rt(A) <= c_1 sqrt(n) | A in S) > 0 for every c_1 > 0, with asymptotically exact small-scale exponent 2 pi^2 / c_1^2. The proofs combine an inductive modified log-Sobolev inequality, exact-law macro-block contraction with excision Dobrushin mixing and chronological-Bernstein resolvent control, submodular O(log n) pair-synchronization, and a three-stage sine-squared branching tilt.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
 - **Versions.** Lean `v4.36.0` (`leanprover/lean4:v4.36.0`) and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
@@ -38,7 +40,7 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (115 lines, 
 | `condExpResetThreshold` | Conditional expectation E[rt(A) | A in S] |
 | `condProbResetLe` | Conditional lower-tail probability P(rt(A) <= t | A in S) |
 | `main_target` | Combined main statements of Theorems 1.1, 1.2, and 1.3 |
-| `theorem_A_finite_n` | Theorem 1.1(a) base n >= 2^500 conditional tail P(A in S and rt(A) > C_2^asym sqrt(n)) <= 10^6 / n^4 |
+| `theorem_A_finite_n` | Theorem 1.1 (eq. (1.1)) base n >= 2^500 conditional tail P(A in S and rt(A) > C_2^asym sqrt(n)) <= 10^6 / n^4 |
 | `theorem_A` | Theorem 1.1 uniform all-n >= 2 w.h.p. O(sqrt(n)) reset bound with C_2 = 2^1250 |
 | `theorem_B` | Theorem 1.2 optimal O(sqrt(n)) conditional expectation upper bound E[rt(A) | A in S] <= (C_2 + o(1)) sqrt(n) |
 | `theorem_C_small` | Theorem 1.3(b) asymptotically exact 2 pi^2 / c_1^2 small-scale lower-tail bound (existential N) |
@@ -47,16 +49,16 @@ The formal statement is fixed in [`Challenge.lean`](Challenge.lean) (115 lines, 
 | `prob_not_G_cyc_Lmax` | Lemma 2.2(b) canonical simple-cycle concentration G_cyc(L_max) |
 | `iterImage_exp_tail` | Theorem 3.2(a) universal inductive MLSI exponential tail for G(V, p) |
 | `phase1_base_concentration` | Theorem 3.2(b) base specialization at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail |
-| `theorem5_3_resolvent_bound` | Theorem 5.3 chronological-Bernstein resolvent shift bound |
+| `theorem5_3_resolvent_bound` | Theorem 5.3(b) chronological-Bernstein resolvent shift bound |
 | `phase2_contraction` | Section 6 macro-block Phase 2 contraction to |S_end| <= delta_0 sqrt(n) / log_2 n |
 | `outBoundary_submodular` | Lemma 7.1(a) exact submodularity of the out-boundary d^+ |
 | `theorem7_1_pair_sync` | Theorem 7.2 O(n^-4) pair-synchronization within 18 log_2 n outside C_{<= 3} |
 | `prop7_2_reach_small_closed` | Proposition 7.3 O(n^-4) reachability on S cap C_{<= 3} via Phi(s) = 1/(s+1) |
-| `prop7_3_exact_cycle_height_lower_tail` | Proposition 7.7(b) exact (2 pi^2 + 0.85 epsilon)/x^2 cycle-height lower tail for delta_a |
+| `prop7_3_exact_cycle_height_lower_tail` | Proposition 7.7 exact (2 pi^2 + 0.85 epsilon)/x^2 cycle-height lower tail for delta_a |
 
-**Scope:** The Lean formalization verifies main_target and all core engines across 29 sorry-free modules using only standard axioms: Theorem 1.1 base finite-n tail (theorem_A_finite_n: <= 10^6/n^4 for n >= 2^500) and all-n w.h.p. O(sqrt(n)) bound (theorem_A), Theorem 1.2 conditional expectation bound E[rt(A) | A in S] <= (C_2 + o(1)) sqrt(n) with C_2 = 2^1250 (theorem_B), and Theorem 1.3 exact 2 pi^2 / c_1^2 small-scale bound for sufficiently large n with existential N (theorem_C_small) and all-c_1 > 0 lower-tail anti-concentration (theorem_C), together with Lemmas 2.1-2.2, Lemma 3.1, Theorem 3.2(a) in full generality, the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (phase1_base_concentration), Sections 4-6, Lemma 7.1, Theorem 7.2, Proposition 7.3, Lemma 7.5, Lemma 7.6(a), and the exact (2 pi^2 + 0.85 epsilon)/x^2 clause of Proposition 7.7(b) (prop7_3_exact_cycle_height_lower_tail).
+**Scope:** The Lean formalization verifies main_target and all core engines across 29 sorry-free modules using only standard axioms: Theorem 1.1 base finite-n tail (theorem_A_finite_n: <= 10^6/n^4 for n >= 2^500) and all-n w.h.p. O(sqrt(n)) bound (theorem_A), Theorem 1.2 conditional expectation bound E[rt(A) | A in S] <= (C_2 + o(1)) sqrt(n) with C_2 = 2^1250 (theorem_B), and Theorem 1.3 exact 2 pi^2 / c_1^2 small-scale bound for sufficiently large n with existential N (theorem_C_small) and all-c_1 > 0 lower-tail anti-concentration (theorem_C), together with Lemmas 2.1-2.2, Lemma 3.1, Theorem 3.2(a) in full generality, the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (phase1_base_concentration), Sections 4-6, Lemma 7.1, Theorem 7.2, Proposition 7.3, Lemmas 7.5-7.6, and Proposition 7.7 (prop7_3_exact_cycle_height_lower_tail).
 
-**Mechanization boundary:** Mechanized unconditionally in Lean (zero sorry, standard axioms only): main_target (Theorems A, B, and C of the target specification), theorem_A_finite_n, theorem_A, theorem_B (with C_2 = 2^1250), theorem_C_small (existential N), theorem_C, Theorem 3.2(a) in full generality and the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (phase1_base_concentration), all Phases 1-3 engines, and the small-scale (c = 0) lower-tail engines (Lemma 7.5, Lemma 7.6(a), and the exact (2 pi^2 + 0.85 epsilon)/x^2 clause of Proposition 7.7(b) with explicit N_dec^(b)). Prose-proved refinements beyond the Lean target: general-C_1 stretched-exponential bounds of Theorem 3.2(b), stretched-exponential conditional tail upgrade (gamma in {0.01, 0.02}), Cerny-core lower barrier (Theorem 1.1(a), eq. (1.2)), Corollary 7.4 exact non-synchronizing expansion q_*/n + q_2/n^2 + O(n^-3), higher-L^p and stretched-exponential moment dichotomies in Theorem 1.2 (including the sharper C_2^asym = 2.5 x 10^5 expectation constant), Lemma 7.6(b) (stopped-OU feedback) and Proposition 7.7(a) yielding the global piecewise c(c_1) / all-n positivity dichotomy in Theorem 1.3(a),(c), the explicit N_1(c_1, epsilon) threshold in Theorem 1.3(b), and the x <= 10^-7 (exp(-23.78/x^2)) specialization of Proposition 7.7(b).
+**Mechanization boundary:** Mechanized unconditionally in Lean (zero sorry, standard axioms only): main_target (Theorems A, B, and C of the target specification), theorem_A_finite_n, theorem_A, theorem_B (with C_2 = 2^1250), theorem_C_small (existential N), theorem_C, Theorem 3.2(a) in full generality and the base specialization of Theorem 3.2(b) at n >= 2^500, fixed C_1 = 248,963, and polynomial 2/n^5 failure tail (phase1_base_concentration), all Phases 1-3 engines, and all lower-tail engines (Lemmas 7.5-7.6 and Proposition 7.7 with explicit N_dec). Prose-proved refinements beyond the Lean target: Corollary 7.4 leading non-synchronizing asymptotic q_*/n + O(n^-2), the sharper C_2^asym = 2.5 x 10^5 expectation constant in Theorem 1.2, the general-C_1 stretched-exponential form of Theorem 3.2(b), and the explicit N_1(c_1, epsilon) threshold and all-n positivity dichotomy in Theorem 1.3(b),(c).
 
 See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module map, and full trust-base audit.
 
@@ -67,6 +69,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=30 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `8cfecc1cc8f01b07…`, `Defs.lean` `213b23bae7ff79a2…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
+| GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
 
 ## How to verify
 
@@ -123,7 +126,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
 ```bibtex
 @misc{le_2026_szykula_avg_reset_o_sqrt_n_whp_expectation_and_lower_tail,
   author       = {Linh V. H. Le},
-  title        = {Optimal O(sqrt(n)) Reset Thresholds, Moment Dichotomies, and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata},
+  title        = {Optimal O(sqrt(n)) Reset Thresholds and Exact-Exponent Lower-Tail Anti-Concentration for Random Binary Automata},
   year         = {2026},
   doi          = {10.5281/zenodo.25415274},
   url          = {https://doi.org/10.5281/zenodo.25415274}
