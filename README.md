@@ -1,10 +1,11 @@
 # O(sqrt(n)) Reset Threshold Upper Bounds and Lower-Tail Anti-Concentration for Random Binary Automata
 
-[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/actions/workflows/palomar-preflight.yml)
+[![Palomar Verified (PALOMAR-2026-12-22-000208)](https://img.shields.io/badge/Palomar-Verified-2ea44f)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000208&version=1) [![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/szykula-avg-reset-o-sqrt-n-whp-expectation-and-lower-tail/actions/workflows/palomar-preflight.yml)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
+**Palomar Registry (Lean-verified):** [PALOMAR-2026-12-22-000208](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000208&version=1)  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25415274](https://doi.org/10.5281/zenodo.25415274)  
-**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+**Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md) · [Palomar Registry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000208&version=1)
 
 ## Quick Idea (Overview)
 
@@ -66,6 +67,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
+| Palomar Registry | VERIFIED — independently re-checked and registered as [`PALOMAR-2026-12-22-000208`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000208&version=1). |
 | Lean kernel & Comparator | PASS — verified with `lake build`, `leanchecker`, and `lake comparator --paranoid` (`0` `sorry` in proof modules; axioms: `propext`, `Quot.sound`, `Classical.choice`). |
 | Static anti-cheating scan | PASS (`files=30 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | Frozen specification digests | `Challenge.lean` `8cfecc1cc8f01b07…`, `Defs.lean` `213b23bae7ff79a2…` (full SHA-256 in [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md)). |
