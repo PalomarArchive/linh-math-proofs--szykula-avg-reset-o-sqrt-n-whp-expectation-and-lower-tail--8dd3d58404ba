@@ -863,25 +863,57 @@ Set $\Lambda := \frac{1.0001}{1 - M_{\mathrm{ub}}} < 1.055$ and $\Lambda_2 := \f
     \;\le\; K_{\mathrm{len}}\,\delta_0\ln(e/\delta_0)\sqrt{n} + M L_{\max},
   \end{equation}
   where $A_{\mathrm{len}} := 97{,}500$, $B_{\mathrm{len}} := 1{,}760$, and $K_{\mathrm{len}} := 100{,}000$.
-  \item \label{thm:rn-coupling:rn} \emph{Cancelled $b$-step-only clean Radon--Nikodym coupling.} For Macro-Block~$q$, set $M_{\mathrm{win}}(q) := \bigcup_{k=1}^{B_{\mathrm{macro}}} M_{\mathrm{win}, k}$ \textup{(}so $|M_{\mathrm{win}}(q)| \le 2 B_{\mathrm{macro}}$\textup{)}, resample $\tilde{\delta}_b(v) \stackrel{\mathrm{i.i.d.}}{\sim} \Unif([n])$ independently for $v \in M_{\mathrm{win}}(q)$, and set $\tilde{\delta}_b := \delta_b$ elsewhere. Let $\PP_{\mathrm{alg}}$ denote the joint law of $(W_q, \delta_b|_{R\setminus U_{\mathrm{old}}})$ given $\calF_{t_{\mathrm{macro}}}$, and let $\PP_{\mathrm{ind}}$ be the independent product law in which $W_q \sim \PP_\alpha^{\otimes L}$ is independent of $\tilde{\delta}_b|_{R\setminus U_{\mathrm{old}}}$. Define $\calW_b(q) := \{\#_b(c_1, \dots, c_{B_{\mathrm{macro}}}) \le 0.405\,B_{\mathrm{macro}}\}$. Then $\PP_{\mathrm{alg}}(\calW_b(q)^c \mid \calF_{t_{\mathrm{macro}}}) \le \exp(-0.00405\,B_{\mathrm{macro}}) < 0.0005$ for $n \ge N_0$, and whenever $r_m \ge 10^5$ the Radon--Nikodym derivative satisfies
+  \item \label{thm:rn-coupling:rn} \emph{Cancelled $b$-step-only clean Radon--Nikodym coupling.} For Macro-Block~$q$, set $M_{\mathrm{win}}(q) := \bigcup_{k=1}^{B_{\mathrm{macro}}} M_{\mathrm{win}, k}$ \textup{(}so $|M_{\mathrm{win}}(q)| \le 2 B_{\mathrm{macro}}$\textup{)}, draw independent resampling values $Y_{\mathrm{res}}(v) \stackrel{\mathrm{i.i.d.}}{\sim} \Unif([n])$ for $v \in R\setminus U_{\mathrm{old}}$, and define the resampled transitions $\tilde{\delta}_b(v) := Y_{\mathrm{res}}(v)$ for $v \in M_{\mathrm{win}}(q)$ and $\tilde{\delta}_b(v) := \delta_b(v)$ otherwise. Let $\PP_{\mathrm{alg}}$ denote the joint law of $(W_q, \tilde{\delta}_b|_{R\setminus U_{\mathrm{old}}})$ given $\calF_{t_{\mathrm{macro}}}$, and let $\PP_{\mathrm{ind}}$ be the independent product law in which $W_q \sim \PP_\alpha^{\otimes L}$ is independent of $\tilde{\delta}_b|_{R\setminus U_{\mathrm{old}}} \sim \Unif([n])^{R\setminus U_{\mathrm{old}}}$. For $w \in \{a,b\}^L$, let $\#_b^{\mathrm{head}}(w)$ count $b$'s among the $B_{\mathrm{macro}}$ step-head letters of $w$ following the length-$L_{\mathrm{macro}}$ pad, and define $\calW_b(q) := \{\#_b^{\mathrm{head}}(W_q) \le 0.405\,B_{\mathrm{macro}}\}$. Then $\PP_{\mathrm{alg}}(\calW_b(q)^c \mid \calF_{t_{\mathrm{macro}}}) \le \exp(-0.00405\,B_{\mathrm{macro}}) < 0.0005$ for $n \ge N_0$, and whenever $r_m \ge 10^5$, every $(w, \tilde{y}) \in \{a,b\}^L \times [n]^{R\setminus U_{\mathrm{old}}}$ satisfies the pointwise mass bound
   \begin{equation}\label{eq:RN-bound}
-    \frac{d\PP_{\mathrm{alg}}}{d\PP_{\mathrm{ind}}} \;\le\; \Lambda^{0.405\,B_{\mathrm{macro}}} \;<\; 2\,n^{0.125} \qquad \text{on } \calW_b(q).
+    \PP_{\mathrm{alg}}\bigl((W_q, \tilde{\delta}_b|_{R\setminus U_{\mathrm{old}}}) = (w, \tilde{y}) \;\big|\; \calF_{t_{\mathrm{macro}}}\bigr)
+    \;\le\; \Lambda^{\#_b^{\mathrm{head}}(w)}\,\PP_{\mathrm{ind}}(w, \tilde{y}),
   \end{equation}
+  where $\Lambda^{\#_b^{\mathrm{head}}(w)} \le \Lambda^{0.405\,B_{\mathrm{macro}}} < 2\,n^{0.125}$ on $\calW_b(q)$. Consequently, every event $E \subseteq \{a,b\}^L \times [n]^{R\setminus U_{\mathrm{old}}}$ obeys the transfer inequality
+  \[
+    \PP_{\mathrm{alg}}\bigl((W_q, \tilde{\delta}_b|_{R\setminus U_{\mathrm{old}}}) \in E \;\big|\; \calF_{t_{\mathrm{macro}}}\bigr)
+    \;\le\; 0.0005 + 2\,n^{0.125}\,\PP_{\mathrm{ind}}(E).
+  \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \emph{Part~\ref{thm:rn-coupling:law}.} By construction, $q_k^{\mathrm{merge}}(u) + (1 - M_k)q_k^{\mathrm{miss}}(u) = \PP_\alpha(u)$ on every good step with $c_k = b$, and $u_k^* \sim \PP_\alpha^{\otimes d_m}$ on all other steps, so $W \sim \PP_\alpha^{\otimes L_{\mathrm{tot}}}$ independently of $G_{\mathrm{blue}}$. Using $Q_m \le \frac{390 s_m}{B_{\mathrm{macro}}} + 1$, $L_{\mathrm{macro}} = 630(t_* + 1) + 110 \le 882\log_2 n + 110$, and $d_m = \lceil\log_{\beta_*}(C_0 n / r_m^2)\rceil \le \log_{\beta_*}(9600/\delta_0^2) + 2m\log_{\beta_*} 2 + 1$ (since $C_0\cdot 400^2 = 9600$), summing via $\sum_{m=1}^\infty 2^{-m} = 1$ and $\sum_{m=1}^\infty m 2^{-m} = 2$ yields~\eqref{eq:Ltot}.
 
-\emph{Part~\ref{thm:rn-coupling:rn}.} On any step $k$ that is non-good or has $c_k = a$, the algorithm samples $u_k^*$ independently of $\delta_b$, contributing factor $1$ to the likelihood ratio. On a good step $k$ with $c_k = b$, let $p_u := \binom{r_m}{2}\frac{2|\tilde{E}''_u|}{n^2} = \rho_u\PP_\alpha(u)$ with $\rho_u \le M_{\mathrm{ub}}$ (Lemma~\ref{lem:merge-rate}).
+\emph{Part~\ref{thm:rn-coupling:rn}.} Because future steps depend on the unresampled transitions $\delta_b(M_{\mathrm{win}, k})$ of earlier winning pairs rather than on $\tilde{\delta}_b$, we cannot factor~\eqref{eq:RN-bound} by multiplying forward conditional densities; instead, we prove it by backward induction on the number of remaining adaptive steps.
 
-Conditioned on a particular pair $\{Y_i, Y_j\} \in \tilde{E}''_u$, another edge of $H''_{d_m}$ appears among the $r_m$ targets with probability at most $M_{\mathrm{ub}}$ (from pairs disjoint from $\{i, j\}$) plus $\frac{2 r_m\cdot 500\beta_*^{d_m}}{n} \le \frac{1000\beta_* C_0}{r_m} =: \eta_0$ (from pairs sharing $i$ or $j$, using $\max_v \deg_{H''_{d_m}}(v) \le 500\beta_*^{d_m}$). For $r_m \ge 10^5$, $\eta_0 < 10^{-4}/M_{\mathrm{ub}}$, and therefore $q_k^{\mathrm{merge}}(u) \ge (1 - M_{\mathrm{ub}} - \eta_0)p_u$. Adding the Miss contribution (at most $n^{-r_m}\frac{\PP_\alpha(u) - q_k^{\mathrm{merge}}(u)}{1 - M_k}$) and the Hit contribution (at most $n^{-r_m}p_u$ after resampling the two winning targets in $M_{\mathrm{win}, k}$ back to uniform), the $+\rho_u$ terms cancel identically:
+Write $R_{\mathrm{fresh}} := R\setminus U_{\mathrm{old}}$ and fix a target assignment $\tilde{y} \in [n]^{R_{\mathrm{fresh}}}$. We show by induction on $\mathrm{rem} \in \{0, 1, \dots, B_{\mathrm{macro}}\}$ that for every current active set $S \subseteq [n]$, every revealed set $U \supseteq U_{\mathrm{old}}$, every fixed background assignment $Y_{\mathrm{bg}}$ on $R_{\mathrm{fresh}} \cap U$, and every target suffix word $w \in \{a,b\}^{\mathrm{rem}(1+d_m)}$, when we sample $Y_{\mathrm{rem}} \sim \Unif([n])^{R_{\mathrm{fresh}}\setminus U}$, the auxiliary step randomness for $\mathrm{rem}$ steps, and $Y_{\mathrm{res}} \sim \Unif([n])^{R_{\mathrm{fresh}}}$ independently and run the algorithm for $\mathrm{rem}$ steps (producing word $W_{\mathrm{rem}}$ and winning-pair union $M_{\mathrm{win}}^{\mathrm{rem}}$), we have
+\begin{equation}\label{eq:RN-ind}
+  \PP\!\left(W_{\mathrm{rem}} = w \;\text{ and }\; \forall\, v \in R_{\mathrm{fresh}}\setminus U,\; \tilde{Y}(v) = \tilde{y}(v)\right)
+  \;\le\; \Lambda^{\#_b^{\mathrm{head}}(w)}\,\PP_\alpha(w)\,n^{-|R_{\mathrm{fresh}}\setminus U|},
+\end{equation}
+where $\tilde{Y}(v) := Y_{\mathrm{res}}(v)$ if $v \in M_{\mathrm{win}}^{\mathrm{rem}}$ and $\tilde{Y}(v) := Y_{\mathrm{rem}}(v)$ otherwise, and $\#_b^{\mathrm{head}}(w)$ counts $b$'s among the $\mathrm{rem}$ step-head positions of $w$.
+
+For $\mathrm{rem} = 0$, $w$ is empty and $M_{\mathrm{win}}^0 = \emptyset$, so the left-hand side of~\eqref{eq:RN-ind} is $\PP(Y_{\mathrm{rem}} = \tilde{y}|_{R_{\mathrm{fresh}}\setminus U}) = n^{-|R_{\mathrm{fresh}}\setminus U|}$. For the inductive step $\mathrm{rem} \mapsto \mathrm{rem} + 1$, write $w = c_0 u_0 w_{\mathrm{rest}}$ with $c_0 \in \{a,b\}$, $u_0 \in \{a,b\}^{d_m}$, and $|w_{\mathrm{rest}}| = \mathrm{rem}(1+d_m)$, and first match the independent step-head letter $c_0$ (factor $\PP_\alpha(c_0)$).
+
+If step~$1$ is non-good or $c_0 = a$, the algorithm draws $u_1^* \sim \PP_\alpha^{\otimes d_m}$ independently of $Y_{\mathrm{rem}}$ and sets $M_{\mathrm{win}, 1} = \emptyset$. Matching $u_1^* = u_0$ gives factor $\PP_\alpha(u_0)$. Stepping $(S, U)$ deterministically along $c_0 u_0$ reveals a set $U' \supseteq U$ whose fresh coordinates $R_{\mathrm{fresh}}\cap (U'\setminus U)$ are never resampled (since $M_{\mathrm{win}}^{\mathrm{rem}} \cap U' = \emptyset$) and must therefore match $\tilde{y}$, contributing factor $n^{-|R_{\mathrm{fresh}}\cap (U'\setminus U)|}$. Applying the induction hypothesis~\eqref{eq:RN-ind} to the remaining $\mathrm{rem}$ steps from $(S', U')$ contributes at most $\Lambda^{\#_b^{\mathrm{head}}(w_{\mathrm{rest}})}\PP_\alpha(w_{\mathrm{rest}})n^{-|R_{\mathrm{fresh}}\setminus U'|}$; multiplying yields $\Lambda^{\#_b^{\mathrm{head}}(w_{\mathrm{rest}})}\PP_\alpha(w)n^{-|R_{\mathrm{fresh}}\setminus U|} \le \Lambda^{\#_b^{\mathrm{head}}(w)}\PP_\alpha(w)n^{-|R_{\mathrm{fresh}}\setminus U|}$ since $\Lambda \ge 1$.
+
+If step~$1$ is good and $c_0 = b$, let $U_1 := U \cup (S\cap R)$ be the revealed set immediately after applying $c_0 = b$ (so the queried subsample $F' = \{v_1, \dots, v_{r_m}\}$ satisfies $F' \subseteq A_1 := (R_{\mathrm{fresh}}\setminus U)\cap U_1$), and split $Y_{\mathrm{rem}} = (y_d, y_r)$ across $A_1$ and $R_{\mathrm{fresh}}\setminus U_1$. Fixing $y_d$ and the step-$1$ miss-sampler randomness deterministically determines $Y'_1 = (y_d(v_1), \dots, y_d(v_{r_m}))$, the emitted word $u_{\mathrm{chosen}}$, the winning pair $M_{\mathrm{win}, 1} \subseteq F' \subseteq A_1$, and the post-$b$ active set $S_1 = \delta_b(S)$ (since every $v \in S\cap R$ lies in $U_1$).
+
+Because all future winning pairs $M_{\mathrm{win}}^{\mathrm{rem}}$ are disjoint from $U_1 \supseteq M_{\mathrm{win}, 1}$, matching $Y_{\mathrm{res}}(v) = \tilde{y}(v)$ on $M_{\mathrm{win}, 1}$ is independent of the remainder of the run and factors out as $n^{-|M_{\mathrm{win}, 1}|}$. Deterministic propagation through $u_0$ from $(S_1, U_1)$ followed by the induction hypothesis~\eqref{eq:RN-ind} on the remaining $\mathrm{rem}$ steps then bounds the conditional probability given $(y_d, \text{step-}1\text{ aux})$ by
 \[
-  \frac{d\PP_{\mathrm{alg}}}{d\PP_{\mathrm{ind}}}(u, y \mid \calF_{k-1}, c_k = b)
-  \;\le\; \frac{1 - (1 - M_{\mathrm{ub}} - \eta_0)\rho_u}{1 - M_{\mathrm{ub}}} + \rho_u
-  \;=\; \frac{1 + \eta_0\rho_u}{1 - M_{\mathrm{ub}}} \;\le\; \Lambda.
+  \ind\bigl[u_{\mathrm{chosen}} = u_0 \;\text{ and }\; \forall\, v \in A_1\setminus M_{\mathrm{win}, 1},\; y_d(v) = \tilde{y}(v)\bigr]\,n^{-|M_{\mathrm{win}, 1}|}\cdot C_{\mathrm{rem}},
 \]
-The tail of $\calW_b(q)^c$ follows from Hoeffding's inequality for $\Bin(B_{\mathrm{macro}}, 0.36)$ at deviation $0.045$, and multiplying the per-$b$-step bound $\Lambda$ over at most $0.405\,B_{\mathrm{macro}}$ steps gives~\eqref{eq:RN-bound}.
+where $C_{\mathrm{rem}} := \Lambda^{\#_b^{\mathrm{head}}(w_{\mathrm{rest}})}\PP_\alpha(w_{\mathrm{rest}})n^{-|R_{\mathrm{fresh}}\setminus U_1|}$ is independent of $y_d$.
+
+We now average the leading factor over $y_d \sim \Unif([n])^{A_1}$ and the step-$1$ miss sampler. Put $p_{u_0} := \binom{r_m}{2}\frac{2|\tilde{E}''_{u_0}|}{n^2} = \rho_{u_0}\PP_\alpha(u_0)$ with $\rho_{u_0} \le M_{\mathrm{ub}}$ (Lemma~\ref{lem:merge-rate}). On the Miss branch ($M_{\mathrm{win}, 1} = \emptyset$), $y_d$ must equal $\tilde{y}|_{A_1}$ (probability $n^{-|A_1|}$) while the miss sampler emits $u_0$ with probability $q_1^{\mathrm{miss}}(u_0) = \frac{\PP_\alpha(u_0) - q_1^{\mathrm{merge}}(u_0)}{1 - M_1}$. On the Hit branch ($|M_{\mathrm{win}, 1}| = 2$), $y_d$ agrees with $\tilde{y}$ on $A_1\setminus M_{\mathrm{win}, 1}$ while $\{v_i, v_j\} \subseteq F'$ maps to an oriented edge of $\tilde{E}''_{u_0}$; at most $\binom{r_m}{2}\cdot 2|\tilde{E}''_{u_0}|$ choices of $y_d$ satisfy this, each weighted by $n^{-|A_1|}\cdot n^{-2}$, giving total Hit mass at most $p_{u_0}n^{-|A_1|}$.
+
+Conditioned on a particular pair $\{Y_i, Y_j\} \in \tilde{E}''_{u_0}$, another edge of $H''_{d_m}$ appears among the $r_m$ targets with probability at most $M_{\mathrm{ub}}$ (pairs disjoint from $\{i, j\}$) plus $\frac{2 r_m\cdot 500\beta_*^{d_m}}{n} \le \frac{1000\beta_* C_0}{r_m} =: \eta_0$ (pairs sharing $i$ or $j$, using $\max_v \deg_{H''_{d_m}}(v) \le 500\beta_*^{d_m}$). For $r_m \ge 10^5$, $\eta_0 < 10^{-4}/M_{\mathrm{ub}}$, so $q_1^{\mathrm{merge}}(u_0) \ge (1 - M_{\mathrm{ub}} - \eta_0)p_{u_0}$, and summing Miss and Hit cancels the $+\rho_{u_0}$ terms identically:
+\begin{align*}
+  \bigl(q_1^{\mathrm{miss}}(u_0) + p_{u_0}\bigr)n^{-|A_1|}
+  &\;\le\; \left(\frac{1 - (1 - M_{\mathrm{ub}} - \eta_0)\rho_{u_0}}{1 - M_{\mathrm{ub}}} + \rho_{u_0}\right)\PP_\alpha(u_0)n^{-|A_1|} \\
+  &\;=\; \frac{1 + \eta_0\rho_{u_0}}{1 - M_{\mathrm{ub}}}\,\PP_\alpha(u_0)n^{-|A_1|}
+  \;\le\; \Lambda\,\PP_\alpha(u_0)n^{-|A_1|}.
+\end{align*}
+Multiplying by $\PP_\alpha(c_0)C_{\mathrm{rem}}$ and using $|A_1| + |R_{\mathrm{fresh}}\setminus U_1| = |R_{\mathrm{fresh}}\setminus U|$ and $\#_b^{\mathrm{head}}(w) = 1 + \#_b^{\mathrm{head}}(w_{\mathrm{rest}})$ completes the induction~\eqref{eq:RN-ind}.
+
+Finally, prepend the independent non-adaptive pad $w_{\mathrm{pad}} \sim \PP_\alpha^{\otimes L_{\mathrm{macro}}}$: stepping deterministically from $(S(t_{\mathrm{macro}}), U_{\mathrm{old}})$ along $w_{\mathrm{pad}}$ produces no winners (so fresh coordinates revealed during the pad must match $\tilde{y}$), and applying~\eqref{eq:RN-ind} at $\mathrm{rem} = B_{\mathrm{macro}}$ to the remaining unrevealed coordinates yields~\eqref{eq:RN-bound}.
+
+By Part~\ref{thm:rn-coupling:law}, the $B_{\mathrm{macro}}$ step-head letters are i.i.d.\ $\Bern(0.36)$, so Hoeffding's inequality at deviation $0.045$ gives $\PP_{\mathrm{alg}}(\calW_b(q)^c \mid \calF_{t_{\mathrm{macro}}}) \le \exp(-0.00405\,B_{\mathrm{macro}}) < 0.0005$ for $n \ge N_0$. On $\calW_b(q)$, $\Lambda^{\#_b^{\mathrm{head}}(w)} \le \Lambda^{0.405\,B_{\mathrm{macro}}} < 2n^{0.125}$, and summing~\eqref{eq:RN-bound} over $(w, \tilde{y}) \in E \cap (\calW_b(q)\times [n]^{R_{\mathrm{fresh}}})$ yields the transfer inequality.
 \end{proof}
 
 To exclude long chains of replayed revelations inside a macro-block, we pair a minimal $r = 7$ monotone-lag word event (note that $r \le 6$ fails because $(7^7/6^6)0.64^6 > 1$) with two-sided concentration of the Red-endpoint fraction of blue-safe trajectories: because the time elapsed since a vertex's first reveal is non-increasing along every self-source echo, any replay chain spanning the echo-free gap $(t_{\mathrm{early}}, t_{\mathrm{late}}]$ forces a non-increasing lag match of length $7 t_{\mathrm{early}}$.
@@ -962,18 +994,40 @@ We first control $\Delta\tilde{U}$-coincidences and $F_{\mathrm{fresh}}^{\mathrm
 
 Let $t_a := \tilde{t}_{\mathrm{rev}}(v^*) < t^*$ be the first reveal time of $v^*$ and $\sigma'$ its canonical revealing source at time $s'_a < t_a$ (either $x(0) \in S(0)$ at $s'_a = 0$, or the last $R\setminus U_{\mathrm{old}}$ hit before $t_a$). Call the hop \emph{rare} unless $\sigma' = u^*$ and $w_1 := w_q[s'_a+1..t_a-1]$ coincides with $w_2 := w_q[s^*+1..t^*-1]$ (a \emph{self-source echo}).
 
-Under $\PP_{\mathrm{ind}}$, since $s_m \le \delta_0\sqrt{n}$, the expected count of hops with $\sigma' \ne u^*$ is at most $8\delta_0 L^6 K_{\mathrm{pre}}n^{-0.5}s_m$, and by $\calE_{\mathrm{coll}}(q)$ the expected count of hops with $\sigma' = u^*$ and $w_1 \ne w_2$ is at most $4 L^6 K_{\mathrm{pre}}n^{-0.75}s_m$. Crucially, \emph{no self-source echo can ever follow a fresh birth} ($s^* = \tilde{t}_{\mathrm{rev}}(u^*) \ge 1$), because $s'_a \ge s^*$ gives $|w_1| = t_a - s'_a - 1 < t^* - s^* - 1 = |w_2|$.
+Under $\PP_{\mathrm{ind}}$, since $s_m \le \delta_0\sqrt{n}$, the expected count of coincidences with $\sigma' \ne u^*$ (either $\sigma' \in S(0)$ or a distinct fresh source $u' \ne u^*$) is at most $8\delta_0 L^6 K_{\mathrm{pre}}n^{-0.5}s_m$, and by $\calE_{\mathrm{coll}}(q)$ the expected count with $\sigma' = u^*$ and $w_1 \ne w_2$ is at most $4 L^6 K_{\mathrm{pre}}n^{-0.75}s_m$. Crucially, \emph{no self-source echo can ever follow a fresh birth} ($s^* = \tilde{t}_{\mathrm{rev}}(u^*) \ge 1$), because $s'_a \ge s^*$ gives $|w_1| = t_a - s'_a - 1 < t^* - s^* - 1 = |w_2|$.
 
-Consequently, every $v \in \tilde{S}(t-1)\cap(R\setminus\tilde{U}_{\mathrm{rev}}^{(t-1)})$ at a $b$-step $w_q[t] = b$ either comes from $S(0)$ without a prior fresh-Red step, experienced a rare hop, or belongs to $(\tilde{A}_{\mathrm{fresh}}(t-1)\cap R) \cup \tilde{A}_{\mathrm{birth}\to U_{\mathrm{old}}}(t-1)$. Set $W_i := w_q[t_i+1..\tau]$ and
+For the exact same reason, every state $v \in \tilde{A}_{\mathrm{fresh}}(\tau) \cap \Delta\tilde{U}(\tau)$ (a fresh-birth Blue-suffix state landing in the already-revealed same-block set $\Delta\tilde{U}(\tau)$) traces back to a fresh birth $u^*$ at time $s^* < \tau$ along a Blue-safe suffix $w_2 = w_q[s^*+1..\tau]$ and also to its canonical first-reveal source $\sigma'$ at time $s'_a < t_a < \tau$ along $w_1 = w_q[s'_a+1..t_a]$ in $B\cup U_{\mathrm{old}}$; if $\sigma' = u^*$, then $s^* \le s'_a < t_a < \tau$ forces $|w_1| < |w_2|$ and hence $w_1 \ne w_2$. Thus both the set $\tilde{H}_{\mathrm{rare}}(\tau)$ of rare-hop end states at time $\tau$ and the intersection $\tilde{A}_{\mathrm{fresh}}(\tau) \cap \Delta\tilde{U}(\tau)$ are deterministically bounded by the same total rare-coincidence count $N_{\mathrm{rare}}$, whose $\PP_{\mathrm{ind}}$-expectation is at most $(8\delta_0 L^6 K_{\mathrm{pre}}n^{-0.5} + 4 L^6 K_{\mathrm{pre}}n^{-0.75})s_m$.
+
+Consequently, every $v \in \tilde{S}(t-1)\cap(R\setminus\tilde{U}_{\mathrm{rev}}^{(t-1)})$ at a $b$-step $w_q[t] = b$ either comes from $S(0)$ without a prior fresh-Red step, belongs to $\tilde{H}_{\mathrm{rare}}(t-1)$, or belongs to $(\tilde{A}_{\mathrm{fresh}}(t-1)\cap R) \cup \tilde{A}_{\mathrm{birth}\to U_{\mathrm{old}}}(t-1)$. Set $W_i := w_q[t_i+1..\tau]$ and
 \begin{align*}
   N_D(\tau) &\;:=\; \sum_{t_i < \tau,\; \#_b(W_i) < J_0}\ind[\tilde{Y}_i \in D(W_i)], \\
   N_{D,\mathrm{high}}(\tau) &\;:=\; \sum_{t_i < \tau,\; \#_b(W_i) \ge J_0}\ind[\tilde{Y}_i \in D(W_i)], \\
   R_{\mathrm{raw}}(\tau) &\;:=\; \sum_{t_i < \tau,\; \#_b(W_i) < J_0}\ind[\tilde{Y}_i \in D_R(W_i)], \\
   P_{\mathrm{rep}}(\tau) &\;:=\; \sum_{i < j : t_j < \tau}\ind\bigl[\tilde{Y}_i \in D(W_i),\; \tilde{Y}_j \in D(W_j),\; \delta_{W_i}(\tilde{Y}_i) = \delta_{W_j}(\tilde{Y}_j)\bigr].
 \end{align*}
-Under $\PP_{\mathrm{ind}}$, we have $\EE_{\mathrm{ind}}[P_{\mathrm{rep}}] \le 2\delta_0 L^2 K_{\mathrm{pre}}n^{-0.5}s_m$ and $\EE_{\mathrm{ind}}[N_{D,\mathrm{high}}] \le 3 L n^{-0.35}s_m$. Moreover, $N_D(t-1) - P_{\mathrm{rep}}(t-1) \le |\tilde{A}_{\mathrm{fresh}}(t-1)| \le 2 s_m$, and on $\calE_{D_R}$ each conditional Red-endpoint probability $q_i := |D_R(W_i)|/|D(W_i)|$ lies in $[0.90\,p, 1.05\,p]$, so $R_{\mathrm{raw}}$ is stochastically sandwiched between $\Bin(N_D, 0.90\,p)$ and $\Bin(N_D, 1.05\,p)$ along the chronological coin tape.
-
-Transferring to $\PP_{\mathrm{alg}}$ via Theorem~\ref{thm:rn-coupling}\ref{thm:rn-coupling:rn} (factor $2n^{0.125}$ on $\calW_b(q)$ plus $\PP_{\mathrm{alg}}(\calW_b(q)^c) < 0.0005$) yields $|F_{\mathrm{fresh}}^{\mathrm{rem}}(t)| \le 0.57 s_m$ and at most $0.001 s_m$ rare hops for all $t \in [1, L]$ outside $\PP_{\mathrm{alg}}$-failure probability at most $0.004$; hence $\EE_{\mathrm{alg}}[|F_{\mathrm{fresh}}^{\mathrm{rem}}(t)| \mid \calF_{t_{\mathrm{macro}}}] \le 0.58 s_m$.
+Under $\PP_{\mathrm{ind}}$, we have $\EE_{\mathrm{ind}}[P_{\mathrm{rep}}] \le 2\delta_0 L^2 K_{\mathrm{pre}}n^{-0.5}s_m$ and $\EE_{\mathrm{ind}}[N_{D,\mathrm{high}}] \le 3 L n^{-0.35}s_m$. Deterministically, for every $\tau \in [0, L]$,
+\begin{gather*}
+  N_D(\tau) - P_{\mathrm{rep}}(\tau) \;\le\; |\tilde{A}_{\mathrm{fresh}}(\tau)| \;\le\; N_D(\tau) + N_{D,\mathrm{high}}(\tau), \\
+  R_{\mathrm{raw}}(\tau) - P_{\mathrm{rep}}(\tau) \;\le\; |\tilde{A}_{\mathrm{fresh}}(\tau) \cap R| \;\le\; R_{\mathrm{raw}}(\tau) + N_{D,\mathrm{high}}(\tau),
+\end{gather*}
+and $|\tilde{A}_{\mathrm{fresh}}(\tau)| \le |S(0)| \le 2 s_m$. On $\calE_{D_R}$, each conditional Red-endpoint probability $q_i := |D_R(W_i)|/|D(W_i)|$ lies in $[0.90\,p, 1.05\,p] = [0.225, 0.2625]$. Along the chronological coin tape, setting $\lambda := 0.04$, both $\exp(\lambda(R_{\mathrm{raw}}(\tau) - 0.275\,N_D(\tau)))$ (since $q_i \le 0.2625 < 0.275$) and $\exp(\lambda(0.215\,N_D(\tau) - R_{\mathrm{raw}}(\tau)))$ (since $q_i \ge 0.225 > 0.215$) are supermartingales with expectation at most $1$. By Markov's inequality and a union bound over $\tau \in [0, L]$ (using $s_m \ge 10^6\ln n$), the $\PP_{\mathrm{ind}}$-probability that any of the five bad tape events
+\[
+  N_{\mathrm{rare}} > 0.001\,s_m, \quad
+  P_{\mathrm{rep}} > 0.001\,s_m, \quad
+  N_{D,\mathrm{high}} > 0.001\,s_m,
+\]
+\[
+  \exists\,\tau \le L : R_{\mathrm{raw}}(\tau) - 0.275\,N_D(\tau) > 0.015\,s_m, \quad
+  \exists\,\tau \le L : 0.215\,N_D(\tau) - R_{\mathrm{raw}}(\tau) > 0.003\,s_m
+\]
+occurs is at most $10^{-3}n^{-0.125}$. Whenever none of these five bad events occurs, the resampled block satisfies all four clauses of the good-block event $\calG_{\mathrm{blk}}(q)$: (i)~$|\tilde{F}_{\mathrm{fresh}}^{\mathrm{rem}}(t)| \le |\tilde{A}_{\mathrm{fresh}}(t-1)\cap R| + |\tilde{H}_{\mathrm{rare}}(t-1)| \le 0.275(2.001\,s_m) + 0.015\,s_m + 0.002\,s_m \le 0.57\,s_m$ for all $t \in [1, L]$ (using $N_D(t-1) \le |S(0)| + P_{\mathrm{rep}} \le 2.001\,s_m$); (ii)~$|\tilde{H}_{\mathrm{rare}}(\tau)| \le 0.001\,s_m$ for all $\tau \in [0, L]$; (iii)~$|\tilde{A}_{\mathrm{fresh}}(\tau) \cap \Delta\tilde{U}(\tau)| \le 0.001\,s_m$ for all $\tau \in [0, L]$; and (iv)~for all $\tau \in [0, L]$,
+\begin{align*}
+  |\tilde{A}_{\mathrm{fresh}}(\tau) \cap R|
+  &\;\ge\; R_{\mathrm{raw}}(\tau) - P_{\mathrm{rep}}(\tau) \\
+  &\;\ge\; 0.215\bigl(|\tilde{A}_{\mathrm{fresh}}(\tau)| - 0.001\,s_m\bigr) - 0.004\,s_m
+  \;\ge\; 0.215\,|\tilde{A}_{\mathrm{fresh}}(\tau)| - 0.005\,s_m.
+\end{align*}
+Transferring to $\PP_{\mathrm{alg}}$ via Theorem~\ref{thm:rn-coupling}\ref{thm:rn-coupling:rn} gives $\PP_{\mathrm{alg}}(\calG_{\mathrm{blk}}(q)^c \mid \calF_{t_{\mathrm{macro}}}) \le 0.0005 + 2n^{0.125}\cdot 10^{-3}n^{-0.125} = 0.0025 \le 0.004$. Because $|F_{\mathrm{fresh}}^{\mathrm{rem}}(t)| \le |\tilde{F}_{\mathrm{fresh}}^{\mathrm{rem}}(t)| + 5 B_{\mathrm{macro}}L^3 \le 0.5701\,s_m$ on $\calG_{\mathrm{blk}}(q)$ and $|F_{\mathrm{fresh}}^{\mathrm{rem}}(t)| \le |S(0)| \le 2 s_m$ deterministically, we obtain $\EE_{\mathrm{alg}}[|F_{\mathrm{fresh}}^{\mathrm{rem}}(t)| \mid \calF_{t_{\mathrm{macro}}}] \le 0.5701\,s_m + 2 s_m(0.004) < 0.58\,s_m$.
 
 \emph{Proof of~\ref{prop:phase2-core:reveal}.} We establish joint sub-probability domination across birth positions to close the fixed-point reveal budget. Define the local step checkpoints $\tau_j := L_{\mathrm{macro}} + j(1 + d_m)$ for $0 \le j \le B_{\mathrm{macro}}$, and for any birth time $t^* \in (\tau_{j-1}, \tau_j]$ inside step~$j$ define its intra-step offset $r := t^* - \tau_{j-1} - 1 \in \{0, 1, \dots, d_m\}$ and the step events $\mathrm{Hit}_j := \{|\calM_j(Y'_j)| = 1\}$ and $\mathrm{Miss}_j := \{|\calM_j(Y'_j)| \ne 1\}$.
 
@@ -1015,15 +1069,53 @@ contributing at most $2\sqrt{2.60}\,(0.91)^{109}s_m < 1.2\times 10^{-4}s_m$.
 
 Meanwhile, births with $t^* > t_{\mathrm{pad}}$ originate from starts surviving $[1, t_{\mathrm{pad}}]$ without fresh Red steps (expectation at most $(4(0.0058) + 0.002)s_m$). Together with Lemma~\ref{lem:walk-conc}\ref{lem:walk-conc:events} on the remaining births, this gives $\EE_{\mathrm{alg}}[|A_{\mathrm{fresh}}(\tau)\cap U_{\mathrm{old}}| \mid \calF_{t_{\mathrm{macro}}}] < 0.0144 s_m$.
 
-Let $H_q(\tau) \subseteq \tilde{S}(\tau)$ be the set of states having a witness trajectory that visits $Z_q$ at some time in $[0, \tau]$. Deterministically, $|H_q(\tau)| \le (\tau + 1)|Z_q| \le (L+1)K_Z < 10^{-3}s_m$ by~\eqref{eq:sM-floor}, and every state $z \in \tilde{S}(\tau)\setminus H_q(\tau)$ avoids $Z_q$ throughout $[0, \tau]$.
+Let $H_q(\tau) \subseteq \tilde{S}(\tau)$ be the set of states having a witness trajectory that visits $Z_q$ at some time in $[0, \tau]$. Deterministically, $|H_q(\tau)| \le (\tau + 1)|Z_q| \le (L+1)K_Z \le 0.001\,s_m$ by~\eqref{eq:sM-floor}, and every state $z \in \tilde{S}(\tau)\setminus H_q(\tau)$ avoids $Z_q$ throughout $[0, \tau]$.
 
-On $\calW_{\mathrm{mon}}(q)$ without rare hops, the age $\age(v, t) := t - \tilde{t}_{\mathrm{rev}}(v)$ is non-increasing along every self-source echo, so no trajectory without fresh-Red hits can experience a first same-block $\Delta\tilde{U}$ hit at time $t'_1 \le t_{\mathrm{early}}$ and a last same-block $\Delta\tilde{U}$ hit at time $t'_r > t_{\mathrm{late}}$ without inducing a monotone-lag match across $(t_{\mathrm{early}}, t_{\mathrm{late}}]$ of length $7 t_{\mathrm{early}}$. Hence every $z \in \tilde{S}(\tau)\setminus H_q(\tau)$ either belongs to $\tilde{A}_{\mathrm{fresh}}(\tau) \cup \tilde{A}_{\mathrm{birth}\to U_{\mathrm{old}}}(\tau)$ or is counted by $N_{\mathrm{surv},1}^{\dagger} + N_{\mathrm{surv},2}^{\dagger}$.
-
-Applying Markov's inequality to the three nonnegative random variables $N_{\mathrm{surv},1}^{\dagger} + N_{\mathrm{surv},2}^{\dagger}$, $|A_{\mathrm{birth}\to U_{\mathrm{old}}}(\tau)|$, and $|A_{\mathrm{fresh}}(\tau)\cap U_{\mathrm{old}}|$ at thresholds $0.20\,s_m$, $0.41\,s_m$, and $0.070\,s_m$ shows that outside probability
+On $\calW_{\mathrm{mon}}(q)$, the age $\age(v, t) := t - \tilde{t}_{\mathrm{rev}}(v)$ is non-increasing along every self-source echo, so no trajectory without fresh-Red hits or rare hops can experience a first same-block $\Delta\tilde{U}$ hit at time $t'_1 \le t_{\mathrm{early}}$ and a last same-block $\Delta\tilde{U}$ hit at time $t'_r > t_{\mathrm{late}}$ without inducing a monotone-lag match across $(t_{\mathrm{early}}, t_{\mathrm{late}}]$ of length $7 t_{\mathrm{early}}$. Hence on $\calW_{\mathrm{mon}}(q)$, every state $z \in \tilde{S}(\tau)$ is covered by the six-set union
 \[
-  \frac{4(0.0058) + 10^{-4}}{0.20} + \frac{0.1003}{0.41} + \frac{0.0144}{0.070} + 0.01 \;<\; 0.577 \;<\; 0.58,
+  \tilde{S}(\tau) \;\subseteq\; H_q(\tau) \;\cup\; \tilde{H}_{\mathrm{rare}}(\tau) \;\cup\; \calS_{\mathrm{surv}, 1}(\tau) \;\cup\; \calS_{\mathrm{surv}, 2}(\tau) \;\cup\; \tilde{A}_{\mathrm{birth}\to U_{\mathrm{old}}}(\tau) \;\cup\; \tilde{A}_{\mathrm{fresh}}(\tau),
 \]
-whenever $|S_{k-1}| > s_m$ we have $|\tilde{A}_{\mathrm{fresh}}(\tau)| \ge 0.37 s_m$, hence $R_{\mathrm{raw}} \ge 0.074 s_m$, and therefore $|F_{k-1}| \ge (0.074 - 0.070 - 0.001)s_m = 0.003 s_m > r_m$. Averaging over $k \in \{1, \dots, B_{\mathrm{macro}}\}$ proves Part~\ref{prop:phase2-core:starve}.
+where $\calS_{\mathrm{surv}, 1}(\tau)$ and $\calS_{\mathrm{surv}, 2}(\tau)$ are the time-$\tau$ images of the Window-$1$ and Window-$2$ surviving start sets counted by $N_{\mathrm{surv},1}^{\dagger}$ and $N_{\mathrm{surv},2}^{\dagger}$ (so $|\calS_{\mathrm{surv}, 1}(\tau)| + |\calS_{\mathrm{surv}, 2}(\tau)| \le N_{\mathrm{surv},1}^{\dagger} + N_{\mathrm{surv},2}^{\dagger}$).
+
+Now consider the five bad events at checkpoint $\tau = \tau_{k-1}$:
+\begin{gather*}
+  E_1 := \calG_{\mathrm{blk}}(q)^c, \qquad
+  E_2 := \calW_{\mathrm{mon}}(q)^c, \qquad
+  E_3 := \bigl\{N_{\mathrm{surv},1}^{\dagger} + N_{\mathrm{surv},2}^{\dagger} \ge 0.20\,s_m\bigr\}, \\
+  E_4 := \bigl\{|A_{\mathrm{birth}\to U_{\mathrm{old}}}(\tau)| \ge 0.41\,s_m\bigr\}, \qquad
+  E_5 := \bigl\{|A_{\mathrm{fresh}}(\tau)\cap U_{\mathrm{old}}| \ge 0.070\,s_m\bigr\}.
+\end{gather*}
+Suppose none of $E_1, \dots, E_5$ occurs and $|S_{k-1}| = |S(\tau)| > s_m$. Since $|S(\tau)\setminus\tilde{S}(\tau)| \le 4 B_{\mathrm{macro}}L \le 5 B_{\mathrm{macro}}L^3 \le 0.0001\,s_m$ by~\eqref{eq:sM-floor}, we have $|\tilde{S}(\tau)| > 0.9999\,s_m$. Moreover, $|\tilde{H}_{\mathrm{rare}}(\tau)| \le 0.001\,s_m$ by $\calG_{\mathrm{blk}}(q)$(ii), and $|\tilde{A}_{\mathrm{birth}\to U_{\mathrm{old}}}(\tau)| \le |A_{\mathrm{birth}\to U_{\mathrm{old}}}(\tau)| + 5 B_{\mathrm{macro}}L^3 \le 0.4101\,s_m$ outside $E_4$. The six-set cover of $\tilde{S}(\tau)$ therefore yields
+\[
+  |\tilde{A}_{\mathrm{fresh}}(\tau)|
+  \;>\; (0.9999 - 0.001 - 0.001 - 0.20 - 0.4101)\,s_m
+  \;=\; 0.3878\,s_m,
+\]
+and clause~(iv) of $\calG_{\mathrm{blk}}(q)$ immediately gives
+\[
+  |\tilde{A}_{\mathrm{fresh}}(\tau)\cap R|
+  \;\ge\; 0.215\,|\tilde{A}_{\mathrm{fresh}}(\tau)| - 0.005\,s_m
+  \;>\; (0.215\cdot 0.3878 - 0.005)\,s_m
+  \;>\; 0.0783\,s_m.
+\]
+Writing $\tilde{F}(\tau) := \tilde{S}(\tau)\cap(R\setminus\tilde{U}_{\mathrm{rev}}(\tau))$, every vertex of $\tilde{A}_{\mathrm{fresh}}(\tau)\cap R \subseteq \tilde{S}(\tau)\cap R$ is either unrevealed at time $\tau$, revealed in the current block, or already in $U_{\mathrm{old}}$:
+\[
+  \tilde{A}_{\mathrm{fresh}}(\tau)\cap R
+  \;\subseteq\; \tilde{F}(\tau) \;\cup\; \bigl(\tilde{A}_{\mathrm{fresh}}(\tau)\cap\Delta\tilde{U}(\tau)\bigr) \;\cup\; \bigl(\tilde{A}_{\mathrm{fresh}}(\tau)\cap U_{\mathrm{old}}\bigr).
+\]
+By clause~(iii) of $\calG_{\mathrm{blk}}(q)$, $|\tilde{A}_{\mathrm{fresh}}(\tau)\cap\Delta\tilde{U}(\tau)| \le 0.001\,s_m$; outside $E_5$, $|\tilde{A}_{\mathrm{fresh}}(\tau)\cap U_{\mathrm{old}}| \le |A_{\mathrm{fresh}}(\tau)\cap U_{\mathrm{old}}| + 5 B_{\mathrm{macro}}L^3 \le 0.0701\,s_m$; and $|\tilde{F}(\tau)| \le |F(\tau)| + 5 B_{\mathrm{macro}}L^3 \le |F(\tau)| + 0.0001\,s_m$. Consequently,
+\[
+  |F_{k-1}| \;=\; |F(\tau)|
+  \;\ge\; (0.0783 - 0.001 - 0.0701 - 0.0001)\,s_m
+  \;=\; 0.0071\,s_m \;>\; 0.0026\,s_m \;\ge\; r_m
+\]
+(since $s_m \ge 4\times 10^7$ implies $r_m = \lceil s_m/400\rceil < 0.0026\,s_m$), so step~$k$ is not starved.
+
+By the five-event union bound, Lemma~\ref{lem:mon-dr}\ref{lem:mon-dr:mon} ($\PP_{\mathrm{alg}}(E_2 \mid \calF_{t_{\mathrm{macro}}}) \le n^{-12} \le 0.00001$), and Markov's inequality on $E_3, E_4, E_5$, the starvation probability at step~$k$ is at most
+\[
+  0.004 + 0.00001 + \frac{4(0.0058)}{0.20} + \frac{0.1003}{0.41} + \frac{0.0144}{0.070} \;\le\; 0.58.
+\]
+Summing over $k \in \{1, \dots, B_{\mathrm{macro}}\}$ proves Part~\ref{prop:phase2-core:starve}.
 \end{proof}
 
 
